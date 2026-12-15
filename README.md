@@ -1,8 +1,6 @@
-# DropPoint 
+# DropPoint - A Computer Networks Project **
 
-**Computer Networks Lab, Section C**
-
-DropPoint is a small app that lets you send **files, text, links, code and whiteboard drawings**
+DropPoint is a small app/site that lets you send **files, text, links, code and whiteboard drawings**
 between phones and laptops that are on the **same Wi-Fi**.
 
 - No internet needed.
