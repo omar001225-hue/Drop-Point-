@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09080b">
+  <title>DropPoint — Share on your Wi-Fi</title>
+  <link rel="stylesheet" href="/ui/style.css">
+  <link rel="stylesheet" href="/whiteboard/whiteboard.css">
+</head>
+<body>
+  <div class="top-edge" aria-hidden="true"></div>
+<section id="join" class="join-screen">
+    <div class="join-card">
+      <div class="brand-lockup">
+        <h1>DropPoint</h1>
+        <p>Share files, links, and sketches on your local Wi-Fi.</p>
+      </div>
+
+      <div class="join-form-card">
+        <div class="field-group">
+          <label for="hostAddress">Host address</label>
+          <div class="input-with-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a7.5 7.5 0 0 0-7.5 7.5c0 5.25 7.5 9.5 7.5 9.5s7.5-4.25 7.5-9.5A7.5 7.5 0 0 0 12 3.5Z"/><circle cx="12" cy="11" r="2.4"/></svg>
+            <input id="hostAddress" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="192.168.1.5:8000" aria-label="Host address">
+          </div>
+        </div>
+
+        <div class="field-group name-field">
+          <label for="name">Display name</label>
+          <input id="name" type="text" maxlength="24" autocomplete="nickname" placeholder="e.g. Laptop B">
+        </div>
+
+        <button id="joinBtn" class="primary join-button" type="button">Join Session</button>
+        <p id="joinErr" class="err" role="alert"></p>
+
+        <div class="join-card-footer">
+          <span>Hosting from this laptop?</span>
+          <a id="hostNewSession" href="#">Host New Session</a>
+        </div>
+      </div>
+    </div>
+  </section>
+<main id="app" hidden>
+    <header class="topbar">
+      <a class="topbar-brand" href="#" aria-label="DropPoint home">DropPoint</a>
+      <div class="topbar-right">
+        <span id="hostUrl" class="host-address">192.168.1.5:8000</span>
+        <span id="me" class="device-pill">Laptop</span>
+        <button id="endBtn" class="leave-button" type="button">Leave</button>
+      </div>
+    </header>
+
+    <div class="dashboard-layout">
+      <aside class="participants-card">
+        <div class="participants-heading">
+          <h2>Participants</h2>
+          <span class="participants-count" id="participantCount">0</span>
+        </div>
+        <ul id="roster" class="participant-list"></ul>
+        <p id="empty" class="empty-participants">No other devices yet. Open the host address on another device to join.</p>
+      </aside>
+
+      <section class="workspace" aria-label="Sharing workspace">
+        <div id="incomingRequests" class="incoming-list" aria-live="polite"></div>
+
+        <section class="composer-card">
+          <div class="composer-heading">
+            <h2>Send to <span id="selectedRecipientLabel">a device</span></h2>
+            <nav class="tabs" role="tablist" aria-label="Share type">
+              <button type="button" data-tab="file" class="on" role="tab" aria-selected="true">Send File</button>
+              <button type="button" data-tab="text" role="tab" aria-selected="false">Text &amp; Links</button>
+              <button type="button" data-tab="board" role="tab" aria-selected="false">Whiteboard</button>
+            </nav>
+          </div>
+
+          <div id="tab-file" class="panel file-panel" role="tabpanel">
+            <label id="fileDropzone" class="drop-zone" for="fileInput">
+              <input id="fileInput" type="file">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5"/><path d="M4.5 14.5v4A1.5 1.5 0 0 0 6 20h12a1.5 1.5 0 0 0 1.5-1.5v-4"/></svg>
+              <strong id="filePrompt">Choose a file to send</strong>
+              <span id="fileMeta">PDFs, images, documents, audio, or video</span>
+              <span class="drop-hint">or drag and drop it here</span>
+            </label>
+            <div class="panel-actions">
+              <span class="file-limit">Maximum file size: 200 MB</span>
+              <button id="sendFile" class="primary action-button" type="button">Send File</button>
+            </div>
+          </div>
+
+          <div id="tab-text" class="panel text-panel" role="tabpanel" hidden>
+            <div class="text-tools">
+              <label for="kind">Content type</label>
+              <select id="kind" aria-label="Content type">
+                <option value="text">Message</option>
+                <option value="link">Website link</option>
+                <option value="code">Code snippet</option>
+              </select>
+            </div>
+            <label class="textarea-label" for="textBody">Message, URL, or code snippet</label>
+            <textarea id="textBody" rows="5" placeholder="Paste a link, write a message, or add a code snippet..."></textarea>
+            <div class="panel-actions">
+              <span class="file-limit">Your message is sent instantly over this Wi-Fi.</span>
+              <button id="sendText" class="primary action-button" type="button">Send Message</button>
+            </div>
+          </div>
+
+          <div id="tab-board" class="panel board-panel" role="tabpanel" hidden></div>
+          <p id="status" class="status" role="status" aria-live="polite"></p>
+        </section>
+
+        <section class="recent-card">
+          <div class="recent-heading">
+            <h2>Recent Transfers</h2>
+            <span class="recent-subtitle">Your latest shared items</span>
+          </div>
+          <div id="recentTransfers" class="recent-list">
+            <p id="recentEmpty" class="empty-recent">Your sent and received files, links, and messages will appear here.</p>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+  <div class="bottom-edge" aria-hidden="true"></div>
+
+  <script src="/whiteboard/whiteboard.js"></script>
+  <script src="/ui/app.js"></script>
+</body>
+</html>

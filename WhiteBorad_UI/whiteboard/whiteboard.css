@@ -1,0 +1,72 @@
+/* Whiteboard controls, styled to match the DropPoint interface. */
+.wb-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.wb-colours, .wb-controls { display: flex; align-items: center; gap: 8px; }
+.wb-swatch {
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px #d9d3df;
+  cursor: pointer;
+}
+.wb-swatch[data-colour="#17131d"] { background: #17131d; }
+.wb-swatch[data-colour="#4a0b86"] { background: #4a0b86; }
+.wb-swatch[data-colour="#b51f38"] { background: #b51f38; }
+.wb-swatch.on { box-shadow: 0 0 0 2px #8c62b1; }
+.wb-custom-colour {
+  position: relative;
+  display: block;
+  width: 18px;
+  height: 18px;
+  overflow: hidden;
+  border: 1px solid #ded9e4;
+  border-radius: 50%;
+  background: conic-gradient(#e34b4b, #f0c24b, #43a36b, #4d82d9, #8b4bc2, #e34b4b);
+  cursor: pointer;
+}
+.wb-custom-colour input {
+  position: absolute;
+  inset: -5px;
+  width: 28px;
+  height: 28px;
+  opacity: 0;
+  cursor: pointer;
+}
+.wb-size-label { display: flex; align-items: center; gap: 6px; color: #96909d; font-size: 9px; }
+.wb-size-label input { width: 65px; accent-color: var(--purple); }
+.wb-tool-button {
+  min-height: 27px;
+  padding: 4px 9px;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  background: #fff;
+  color: #655e6c;
+  font-size: 9px;
+}
+.wb-tool-button:hover, .wb-tool-button.on { border-color: #cbb8dc; background: #f6f0fb; color: var(--purple); }
+.wb-canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #fff;
+  touch-action: none;
+  cursor: crosshair;
+}
+.wb-footer { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 10px; }
+.wb-hint { color: #aaa4b0; font-size: 9px; }
+.wb-share-button { min-height: 31px; padding: 5px 14px; border-radius: 8px; font-size: 10px; }
+@media (max-width: 560px) {
+  .wb-toolbar { align-items: flex-start; flex-direction: column; }
+  .wb-controls { width: 100%; justify-content: flex-end; }
+  .wb-canvas { aspect-ratio: 4 / 3; }
+  .wb-hint { max-width: 155px; line-height: 1.4; }
+}
