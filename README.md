@@ -230,7 +230,7 @@ DropPoint/
 
 ---
 
-![IMG-20261215-WA0011.jpg](https://github.com/user-attachments/assets/85c7fe64-afdc-4111-ab01-c5307acdbd9c)
+https://github.com/user-attachments/assets/85c7fe64-afdc-4111-ab01-c5307acdbd9c
 
 ---
 
