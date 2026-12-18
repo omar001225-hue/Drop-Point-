@@ -230,6 +230,23 @@ DropPoint/
 
 ---
 
+![IMG-20261215-WA0011.jpg](https://github.com/user-attachments/assets/85c7fe64-afdc-4111-ab01-c5307acdbd9c)
+
+---
+
+![IMG-20261215-WA0012.jpg](https://github.com/user-attachments/assets/8aa280f5-92a7-4907-b6da-e73631fd73cc)
+
+---
+
+![IMG-20261215-WA0010.jpg](https://github.com/user-attachments/assets/7f21927a-4650-4b53-b94c-9bbd6e647988)
+
+---
+
+![IMG-20261215-WA0013.jpg](https://github.com/user-attachments/assets/f3915890-5383-4788-8e46-51f95bc9bf51)
+
+
+---
+
 ## Good to know
 
 - Files are stored temporarily in the `uploads/` folder on the host laptop. Old files are deleted every time the server starts.
